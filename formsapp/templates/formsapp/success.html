@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Application Submitted Successfully</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon">✓</div>
+        <h1 class="success-title">Application Submitted Successfully!</h1>
+        <p class="success-message">
+            Thank you for submitting your life insurance application. 
+            We have received your information and will review it shortly.
+        </p>
+        
+        <div class="submission-info">
+            <h3>Submission Details</h3>
+            <p><strong>Submission ID:</strong> {{ submission.id }}</p>
+            <p><strong>Submitted:</strong> {{ submission.created_at|date:"F d, Y \a\t g:i A" }}</p>
+            <p><strong>Status:</strong> {{ submission.status|title }}</p>
+            {% if submission.personal_info %}
+                <p><strong>Name:</strong> {{ submission.personal_info.full_name }}</p>
+            {% endif %}
+            {% if submission.contact_info %}
+                <p><strong>Email:</strong> {{ submission.contact_info.email }}</p>
+            {% endif %}
+        </div>
+        
+        <div class="action-buttons">
+            <a href="{% url 'submit' %}" class="btn btn-primary">Submit Another Application</a>
+            <a href="{% url 'api_status' submission.id %}" class="btn btn-secondary" target="_blank">Check Status (API)</a>
+        </div>
+        
+        <div class="success-footer">
+            <p>
+                Please save your submission ID for future reference. 
+                You can use it to check the status of your application.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

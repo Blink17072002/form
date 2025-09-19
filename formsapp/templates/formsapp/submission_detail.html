@@ -1,0 +1,270 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Submission Details - {{ submission.id }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="detail-container">
+        <!-- Header Section -->
+        <div class="detail-header">
+            <h1 class="detail-title">
+                Submission Details
+                <span class="status-badge status-{{ submission.status }}">{{ submission.status|title }}</span>
+            </h1>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Submission ID</span>
+                    <span class="info-value">{{ submission.id }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Created</span>
+                    <span class="info-value">{{ submission.created_at|date:"F d, Y \a\t g:i A" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Last Updated</span>
+                    <span class="info-value">{{ submission.updated_at|date:"F d, Y \a\t g:i A" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Certified</span>
+                    <span class="info-value">
+                        {% if submission.certified %}
+                            ✓ Yes ({{ submission.certification_date|date:"M d, Y" }})
+                        {% else %}
+                            ✗ No
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Personal Information -->
+        {% if personal_info %}
+        <div class="detail-section">
+            <h2 class="section-title">Personal Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Full Name</span>
+                    <span class="info-value">{{ personal_info.full_name|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Birth Date</span>
+                    <span class="info-value">{{ personal_info.birth_date|date:"F d, Y"|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Sex</span>
+                    <span class="info-value">{{ personal_info.sex|title|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Marital Status</span>
+                    <span class="info-value">{{ personal_info.marital_status|title|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">SSN</span>
+                    <span class="info-value">{{ personal_info.ssn|default:"Not provided" }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Contact Information -->
+        {% if contact_info %}
+        <div class="detail-section">
+            <h2 class="section-title">Contact Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">{{ contact_info.email|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Home Phone</span>
+                    <span class="info-value">{{ contact_info.home_phone|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Work Phone</span>
+                    <span class="info-value">{{ contact_info.work_phone|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Mobile Phone</span>
+                    <span class="info-value">{{ contact_info.mobile_phone|default:"Not provided" }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Address Information -->
+        {% if address %}
+        <div class="detail-section">
+            <h2 class="section-title">Address</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Street Address</span>
+                    <span class="info-value">{{ address.street_address|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">City</span>
+                    <span class="info-value">{{ address.city|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">State</span>
+                    <span class="info-value">{{ address.state|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Postal Code</span>
+                    <span class="info-value">{{ address.postal_code|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Country</span>
+                    <span class="info-value">{{ address.country|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Years at Address</span>
+                    <span class="info-value">{{ address.years_in_address|default:"Not provided" }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Health Information -->
+        {% if health_info %}
+        <div class="detail-section">
+            <h2 class="section-title">Health Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Do you smoke?</span>
+                    <span class="info-value">
+                        {% if health_info.do_you_smoke is True %}Yes{% elif health_info.do_you_smoke is False %}No{% else %}Not provided{% endif %}
+                    </span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Taking medications?</span>
+                    <span class="info-value">
+                        {% if health_info.taking_medications is True %}Yes{% elif health_info.taking_medications is False %}No{% else %}Not provided{% endif %}
+                    </span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Personal physician?</span>
+                    <span class="info-value">
+                        {% if health_info.personal_physician is True %}Yes{% elif health_info.personal_physician is False %}No{% else %}Not provided{% endif %}
+                    </span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Physician Phone</span>
+                    <span class="info-value">{{ health_info.physician_phone|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Date of Last Visit</span>
+                    <span class="info-value">{{ health_info.date_of_last_visit|date:"F d, Y"|default:"Not provided" }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Beneficiaries -->
+        {% if beneficiaries %}
+        <div class="detail-section">
+            <h2 class="section-title">Beneficiaries</h2>
+            <table class="beneficiaries-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Relationship</th>
+                        <th>Percentage</th>
+                        <th>SSN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for beneficiary in beneficiaries %}
+                    <tr>
+                        <td>{{ beneficiary.name }}</td>
+                        <td>{{ beneficiary.relationship|title }}</td>
+                        <td>{{ beneficiary.percentage }}%</td>
+                        <td>{{ beneficiary.ssn|default:"Not provided" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        <!-- Medications -->
+        {% if medications %}
+        <div class="detail-section">
+            <h2 class="section-title">Medications</h2>
+            <table class="medications-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Dosage</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for medication in medications %}
+                    <tr>
+                        <td>{{ medication.name }}</td>
+                        <td>{{ medication.dosage }}</td>
+                        <td>{{ medication.purpose }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        <!-- Policy Information -->
+        {% if policy_info %}
+        <div class="detail-section">
+            <h2 class="section-title">Policy Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Provider</span>
+                    <span class="info-value">{{ policy_info.provider|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Initial Face Amount</span>
+                    <span class="info-value">${{ policy_info.initial_face_amount|floatformat:2|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Premium Frequency</span>
+                    <span class="info-value">{{ policy_info.premium_frequency|title|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Draft Date</span>
+                    <span class="info-value">{{ policy_info.draft_date|date:"F d, Y"|default:"Not provided" }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Banking Information -->
+        {% if banking_info %}
+        <div class="detail-section">
+            <h2 class="section-title">Banking Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Bank Name</span>
+                    <span class="info-value">{{ banking_info.bank_name|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Routing Number</span>
+                    <span class="info-value">{{ banking_info.routing_number|default:"Not provided" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Account Number</span>
+                    <span class="info-value">{{ banking_info.account_number|default:"Not provided" }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Action Buttons -->
+        <div class="detail-action-buttons">
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">← Back to Dashboard</a>
+            <a href="{% url 'export_csv' %}" class="btn btn-primary">Export CSV</a>
+        </div>
+    </div>
+</body>
+</html>

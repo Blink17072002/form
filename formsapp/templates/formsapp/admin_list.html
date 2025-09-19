@@ -1,0 +1,327 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Life Application Intake Sheets</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="admin-container">
+
+    <div class="admin-header">
+      <h1 class="admin-title">Life Application Intake Sheets</h1>
+
+      <div class="search-form">
+        <form method="get">
+          <input type="text" name="search" placeholder="Search by name, email, or ID" value="{{ search_query }}">
+          
+          <button type="submit">Search</button>
+        </form>
+      </div>
+
+      <a href="{% url 'export_csv' %}" class="export-btn">Export CSV</a>
+    </div>
+
+    {% for entry in entries %}
+      <div class="gf-container" style="margin-bottom:28px;">
+        <h1 class="gf-title">
+          Life Application Intake Sheet
+          <span class="status-badge status-{{ entry.status }}" style="margin-left:8px;">{{ entry.status|title }}</span>
+        </h1>
+
+        <!-- PROPOSED INSURED INFORMATION -->
+        <h2 class="gf-section-title">Proposed Insured Information</h2>
+
+        <div class="gf-question">
+          <label class="gf-label">Full Name</label>
+          <div class="info-value">{{ entry.full_name }}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">SSN</label>
+          <div class="info-value">
+            {% if entry.personal_info %}{{ entry.personal_info.ssn }}{% endif %}
+          </div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Mailing Address</label>
+          <div class="info-value">
+            {% if entry.address %}{{ entry.address.street_address }}{% endif %}
+          </div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Years in Address</label>
+          <div class="info-value">{% if entry.address %}{{ entry.address.years_in_address|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Home Phone</label>
+          <div class="info-value">{% if entry.contact_info %}{{ entry.contact_info.home_phone|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Cell Phone</label>
+          <div class="info-value">{{ entry.phone }}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Email Address</label>
+          <div class="info-value">{{ entry.email }}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Birth Date</label>
+          <div class="info-value">{% if entry.personal_info and entry.personal_info.birth_date %}{{ entry.personal_info.birth_date|date:"F d, Y" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Birth Place (State or Country)</label>
+          <div class="info-value">{% if entry.address %}{{ entry.address.country|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Marital Status</label>
+          <div class="info-value">{% if entry.personal_info %}{{ entry.personal_info.marital_status|title|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Sex</label>
+          <div class="info-value">{% if entry.personal_info %}{{ entry.personal_info.sex|title|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Height</label>
+          <div class="info-value">{% if entry.personal_info %}{{ entry.personal_info.height|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Weight</label>
+          <div class="info-value">{% if entry.personal_info %}{{ entry.personal_info.weight|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Driver's License</label>
+          <div class="info-value">{% if entry.drivers_license %}{{ entry.drivers_license.license_number|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Expiration Date</label>
+          <div class="info-value">{% if entry.drivers_license and entry.drivers_license.expiration_date %}{{ entry.drivers_license.expiration_date|date:"F d, Y" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">US Citizen?</label>
+          <div class="info-value">
+            {% if entry.citizenship_info %}
+              {% if entry.citizenship_info.us_citizen is True %}Yes{% elif entry.citizenship_info.us_citizen is False %}No{% endif %}
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">If not, type of visa</label>
+          <div class="info-value">{% if entry.citizenship_info %}{{ entry.citizenship_info.visa_type|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Years residing in the US (type "birth" if born)</label>
+          <div class="info-value">{% if entry.citizenship_info %}{{ entry.citizenship_info.years_in_us|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Visa No.</label>
+          <div class="info-value">{% if entry.citizenship_info %}{{ entry.citizenship_info.visa_number|default:"" }}{% endif %}</div>
+        </div>
+
+        <!-- Employment -->
+        <div class="gf-question">
+          <label class="gf-label">Employer</label>
+          <div class="info-value">{% if entry.employment_info %}{{ entry.employment_info.employer|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Work Phone</label>
+          <div class="info-value">{% if entry.contact_info %}{{ entry.contact_info.work_phone|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Employer Address</label>
+          <div class="info-value">{% if entry.employment_info %}{{ entry.employment_info.employer_address|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Occupation and Duties</label>
+          <div class="info-value">{% if entry.employment_info %}{{ entry.employment_info.occupation|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Years at Employer</label>
+          <div class="info-value">{% if entry.employment_info %}{{ entry.employment_info.years_at_employer|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Annual Income Current Year</label>
+          <div class="info-value">{% if entry.employment_info %}{{ entry.employment_info.annual_income_current|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Annual Income Previous Year</label>
+          <div class="info-value">{% if entry.employment_info %}{{ entry.employment_info.annual_income_previous|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Net Worth</label>
+          <div class="info-value">{% if entry.employment_info %}{{ entry.employment_info.net_worth|default:"" }}{% endif %}</div>
+        </div>
+
+        <!-- Health -->
+        <div class="gf-question">
+          <label class="gf-label">Do you smoke?</label>
+          <div class="info-value">
+            {% if entry.health_info %}
+              {% if entry.health_info.do_you_smoke is True %}Yes{% elif entry.health_info.do_you_smoke is False %}No{% endif %}
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">If yes, type & when last used</label>
+          <div class="info-value">{% if entry.health_info %}{{ entry.health_info.smoke_details|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Taking any medication?</label>
+          <div class="info-value">
+            {% if entry.health_info %}
+              {% if entry.health_info.taking_medications is True %}Yes{% elif entry.health_info.taking_medications is False %}No{% endif %}
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Personal Physician</label>
+          <div class="info-value">
+            {% if entry.health_info %}
+              {% if entry.health_info.personal_physician is True %}Yes{% elif entry.health_info.personal_physician is False %}No{% endif %}
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Phone No.</label>
+          <div class="info-value">{% if entry.health_info %}{{ entry.health_info.physician_phone|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Date of last visit</label>
+          <div class="info-value">{% if entry.health_info and entry.health_info.date_of_last_visit %}{{ entry.health_info.date_of_last_visit|date:"F d, Y" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Reason</label>
+          <div class="info-value">{% if entry.health_info %}{{ entry.health_info.last_visit_reason|default:"" }}{% endif %}</div>
+        </div>
+
+        <div class="gf-question">
+          <label class="gf-label">Result</label>
+          <div class="info-value">{% if entry.health_info %}{{ entry.health_info.last_visit_result|default:"" }}{% endif %}</div>
+        </div>
+
+        <!-- POLICY OWNER -->
+        <h2 class="gf-section-title">Policy Owner (if different from proposed insured)</h2>
+        <div class="gf-question"><label class="gf-label">Name</label><div class="info-value">{% if entry.policy_owner %}{{ entry.policy_owner.name|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Rel'p to Insured</label><div class="info-value">{% if entry.policy_owner %}{{ entry.policy_owner.relationship|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">DL# Exp Date</label><div class="info-value">{% if entry.policy_owner and entry.policy_owner.dl_exp_date %}{{ entry.policy_owner.dl_exp_date|date:"F d, Y" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Address</label><div class="info-value">{% if entry.policy_owner %}{{ entry.policy_owner.address|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Birth Date</label><div class="info-value">{% if entry.policy_owner and entry.policy_owner.birth_date %}{{ entry.policy_owner.birth_date|date:"F d, Y" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Phone</label><div class="info-value">{% if entry.policy_owner %}{{ entry.policy_owner.phone|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">SSN</label><div class="info-value">{% if entry.policy_owner %}{{ entry.policy_owner.ssn|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Employer</label><div class="info-value">{% if entry.policy_owner %}{{ entry.policy_owner.employer|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Occupation</label><div class="info-value">{% if entry.policy_owner %}{{ entry.policy_owner.occupation|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Income</label><div class="info-value">{% if entry.policy_owner %}{{ entry.policy_owner.income|default:"" }}{% endif %}</div></div>
+
+        <!-- BENEFICIARY -->
+        <h2 class="gf-section-title">Beneficiary</h2>
+        {% if entry.beneficiaries.exists %}
+          <table class="beneficiaries-table">
+            <thead><tr><th>Name</th><th>Relationship</th><th>Percentage</th><th>SSN</th></tr></thead>
+            <tbody>
+              {% for b in entry.beneficiaries.all %}
+                <tr>
+                  <td>{{ b.name }}</td>
+                  <td>{{ b.relationship|title }}</td>
+                  <td>{{ b.percentage }}%</td>
+                  <td>{{ b.ssn }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <div class="info-value empty-value">No beneficiaries added.</div>
+        {% endif %}
+
+        <!-- POLICY INFORMATION -->
+        <h2 class="gf-section-title">Policy Information (Policy # for existing term policy)</h2>
+        <div class="gf-question"><label class="gf-label">Provider/Plan/Insurance Type</label><div class="info-value">{% if entry.policy_info %}{{ entry.policy_info.provider|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Initial Face Amount</label><div class="info-value">{% if entry.policy_info %}${{ entry.policy_info.initial_face_amount|floatformat:2|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Base Insured Rider</label><div class="info-value">{% if entry.policy_info %}{{ entry.policy_info.base_insured_rider|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Other Rider</label><div class="info-value">{% if entry.policy_info %}{{ entry.policy_info.other_rider|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Target Points</label><div class="info-value">{% if entry.policy_info %}{{ entry.policy_info.target_points|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Monthly Premium</label><div class="info-value">{% if entry.policy_info %}{{ entry.policy_info.premium_frequency|title|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Draft Date</label><div class="info-value">{% if entry.policy_info and entry.policy_info.draft_date %}{{ entry.policy_info.draft_date|date:"F d, Y" }}{% endif %}</div></div>
+
+        <!-- EXISTING LIFE INSURANCE -->
+        <h2 class="gf-section-title">Existing Life Insurance (INS COMPANY, INS TYPE, ISSUE DATE, AMOUNT)</h2>
+        <div class="gf-question">
+          <label class="gf-label">Existing Life Insurance Details</label>
+          <div class="info-value">
+            {% if entry.existing_insurance %}
+              {{ entry.existing_insurance.company }} — {{ entry.existing_insurance.insurance_type }}
+              {% if entry.existing_insurance.issue_date %} ({{ entry.existing_insurance.issue_date|date:"F d, Y" }}){% endif %}
+              {% if entry.existing_insurance.amount %} — ${{ entry.existing_insurance.amount|floatformat:2 }}{% endif %}
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- BLOOD TEST SCHEDULE -->
+        <h2 class="gf-section-title">Blood Test Schedule</h2>
+        <div class="gf-question"><label class="gf-label">DATE</label><div class="info-value">{% if entry.blood_test_schedule and entry.blood_test_schedule.scheduled_date %}{{ entry.blood_test_schedule.scheduled_date|date:"F d, Y" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">TIME</label><div class="info-value">{% if entry.blood_test_schedule and entry.blood_test_schedule.scheduled_time %}{{ entry.blood_test_schedule.scheduled_time }}{% endif %}</div></div>
+
+        <!-- MEDICATIONS -->
+        <h2 class="gf-section-title">Medications</h2>
+        {% if entry.health_info and entry.health_info.medications.exists %}
+          <table class="medications-table">
+            <thead><tr><th>Name</th><th>Dosage</th><th>Purpose</th></tr></thead>
+            <tbody>
+              {% for m in entry.health_info.medications.all %}
+                <tr><td>{{ m.name }}</td><td>{{ m.dosage }}</td><td>{{ m.purpose }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <div class="info-value empty-value">No medications listed.</div>
+        {% endif %}
+
+        <!-- BANK ACCOUNT INFORMATION -->
+        <h2 class="gf-section-title">Bank Account Information</h2>
+        <div class="gf-question"><label class="gf-label">Bank Name</label><div class="info-value">{% if entry.banking_info %}{{ entry.banking_info.bank_name|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Routing Number</label><div class="info-value">{% if entry.banking_info %}{{ entry.banking_info.routing_number|default:"" }}{% endif %}</div></div>
+        <div class="gf-question"><label class="gf-label">Account Number</label><div class="info-value">{% if entry.banking_info %}{{ entry.banking_info.account_number|default:"" }}{% endif %}</div></div>
+
+        
+
+        <div class="success-footer">
+          <p>Submitted: {{ entry.created_at|date:"F d, Y \\a\\t g:i A" }} • Certified: {% if entry.certified %}Yes{% else %}No{% endif %}</p>
+        </div>
+      </div>
+    {% empty %}
+      <div class="gf-container"><p class="empty-value">No submissions found.</p></div>
+    {% endfor %}
+
+  </div>
+</body>
+</html>

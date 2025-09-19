@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard Login</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="gf-container" style="max-width:420px;">
+    <h1 class="gf-title">Dashboard Access</h1>
+    {% if messages %}
+      {% for m in messages %}
+        <div class="gf-error">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+    <form method="post" class="gf-form">
+      {% csrf_token %}
+      <div class="gf-question">
+        <label class="gf-label">Passcode</label>
+        <input type="password" name="passcode" required>
+      </div>
+      <div class="gf-submit">
+        <button type="submit">Enter</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
