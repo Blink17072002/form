@@ -8,8 +8,6 @@ urlpatterns = [
 
    
     path('dashboard/', views.admin_dashboard, name='admin_dashboard'),
-    path('dashboard/login/', views.dashboard_login, name='dashboard_login'),
-    path('dashboard/logout/', views.dashboard_logout, name='dashboard_logout'),
     path('submission/<uuid:submission_id>/', views.submission_detail, name='submission_detail'),
 
     

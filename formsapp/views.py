@@ -8,30 +8,6 @@ from .models import Submission, PersonalInfo, ContactInfo
 import csv
 import uuid
 from django.utils.timezone import localtime
-from functools import wraps
-from django.conf import settings
-
-def dashboard_pass_required(view_func):
-    @wraps(view_func)
-    def _wrapped(request, *args, **kwargs):
-        if request.session.get('dashboard_authed'):
-            return view_func(request, *args, **kwargs)
-        next_url = request.get_full_path()
-        return redirect(f"/dashboard/login/?next={next_url}")
-    return _wrapped
-
-def dashboard_login(request):
-    if request.method == 'POST':
-        if request.POST.get('passcode') == settings.DASHBOARD_PASS:
-            request.session['dashboard_authed'] = True
-            return redirect(request.GET.get('next') or 'admin_dashboard')
-        messages.error(request, 'Invalid passcode')
-    return render(request, 'formsapp/dashboard_login.html')
-
-def dashboard_logout(request):
-    request.session.pop('dashboard_authed', None)
-    return redirect('dashboard_login')
-
 
 def home(request):
     return redirect('submit')
@@ -56,8 +32,8 @@ def submission_success(request, submission_id):
     submission = get_object_or_404(Submission, id=submission_id)
     return render(request, 'formsapp/success.html', {'submission': submission})
 
-
-@dashboard_pass_required
+@login_required
+@permission_required('formsapp.view_submission', raise_exception=True)
 def admin_dashboard(request):
     """Admin dashboard to view all submissions"""
     entries = (
@@ -95,8 +71,8 @@ def admin_dashboard(request):
     
     return render(request, 'formsapp/admin_list.html', context)
 
-
-@dashboard_pass_required
+@login_required
+@permission_required('formsapp.view_submission', raise_exception=True)
 def submission_detail(request, submission_id):
     """Detailed view of a single submission"""
     submission = get_object_or_404(Submission, id=submission_id)
@@ -119,7 +95,8 @@ def submission_detail(request, submission_id):
     
     return render(request, 'formsapp/submission_detail.html', context)
 
-@dashboard_pass_required
+@login_required
+@permission_required('formsapp.view_submission', raise_exception=True)
 def export_csv(request):
     qs = (Submission.objects
           .select_related(
@@ -232,8 +209,8 @@ def export_csv(request):
 
     return response
 
-
-@dashboard_pass_required
+@login_required
+@permission_required('formsapp.change_submission', raise_exception=True)
 def update_submission_status(request, submission_id):
     """Update submission status via AJAX"""
     if request.method == 'POST':

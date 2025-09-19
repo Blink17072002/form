@@ -4,22 +4,22 @@
 <head>
   <meta charset="utf-8">
   <title>Life Application Intake Sheets</title>
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
   <div class="admin-container">
 
     <div class="admin-header">
       <h1 class="admin-title">Life Application Intake Sheets</h1>
-
-      <div class="search-form">
+    
+    <div class="search-form">
         <form method="get">
-          <input type="text" name="search" placeholder="Search by name, email, or ID" value="{{ search_query }}">
+            <input type="text" name="search" placeholder="Search by name, email, or ID" value="{{ search_query }}">
           
-          <button type="submit">Search</button>
+            <button type="submit">Search</button>
         </form>
-      </div>
-
+    </div>
+    
       <a href="{% url 'export_csv' %}" class="export-btn">Export CSV</a>
     </div>
 
@@ -255,7 +255,7 @@
                   <td>{{ b.relationship|title }}</td>
                   <td>{{ b.percentage }}%</td>
                   <td>{{ b.ssn }}</td>
-                </tr>
+            </tr>
               {% endfor %}
             </tbody>
           </table>
@@ -296,12 +296,12 @@
         {% if entry.health_info and entry.health_info.medications.exists %}
           <table class="medications-table">
             <thead><tr><th>Name</th><th>Dosage</th><th>Purpose</th></tr></thead>
-            <tbody>
+        <tbody>
               {% for m in entry.health_info.medications.all %}
                 <tr><td>{{ m.name }}</td><td>{{ m.dosage }}</td><td>{{ m.purpose }}</td></tr>
-              {% endfor %}
-            </tbody>
-          </table>
+            {% endfor %}
+        </tbody>
+    </table>
         {% else %}
           <div class="info-value empty-value">No medications listed.</div>
         {% endif %}
